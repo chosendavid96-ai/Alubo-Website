@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Alubo 11 Community Portal"
+version = "1.0.0"
+id = "artifacts/alubo11"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23527
+
+[services.development]
+run = "pnpm --filter @workspace/alubo11 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/alubo11", "run", "build" ]
+publicDir = "artifacts/alubo11/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23527"
+BASE_PATH = "/"
