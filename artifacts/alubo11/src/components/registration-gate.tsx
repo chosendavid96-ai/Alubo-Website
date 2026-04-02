@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Redirect } from "wouter";
 import { useGetMyProfile, useRegisterMember } from "@workspace/api-client-react";
 import { z } from "zod";
@@ -19,10 +18,18 @@ const formSchema = z.object({
   houseNumber: z.string().min(1, "House number is required"),
 });
 
-export default function RegistrationGate({ children }: { children: React.ReactNode }) {
-  const { data: profile, isLoading, isError, error } = useGetMyProfile({
+interface RegistrationGateProps {
+  children: React.ReactNode;
+  adminOnly?: boolean;
+}
+
+export default function RegistrationGate({ children, adminOnly = false }: RegistrationGateProps) {
+  const { data: profile, isLoading, isError } = useGetMyProfile({
     query: {
       retry: false,
+      refetchOnWindowFocus: false,
+      refetchOnMount: false,
+      staleTime: 1000 * 60 * 5,
     } as any
   });
 
@@ -67,7 +74,6 @@ export default function RegistrationGate({ children }: { children: React.ReactNo
     );
   }
 
-  // If there's an error (likely 404 meaning member doesn't exist yet) or profile is somehow null
   if (isError || !profile) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
@@ -151,6 +157,9 @@ export default function RegistrationGate({ children }: { children: React.ReactNo
     );
   }
 
-  // Profile exists, render children
+  if (adminOnly && !profile.isAdmin) {
+    return <Redirect to="/dashboard" />;
+  }
+
   return <>{children}</>;
 }

@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import { useGetMyProfile } from "@workspace/api-client-react";
 import Home from "./pages/home";
 import Dashboard from "./pages/dashboard";
 import PayPage from "./pages/pay";
@@ -76,11 +75,8 @@ function ClerkQueryClientCacheInvalidator() {
 
 function AuthGuard({ children, adminOnly = false }: { children: React.ReactNode, adminOnly?: boolean }) {
   const { isLoaded, isSignedIn } = useUser();
-  const { data: profile, isLoading: isProfileLoading } = useGetMyProfile({
-    query: { enabled: isSignedIn, retry: false } as any
-  });
 
-  if (!isLoaded || (isSignedIn && isProfileLoading)) {
+  if (!isLoaded) {
     return <div className="flex h-screen w-full items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
   }
 
@@ -88,11 +84,7 @@ function AuthGuard({ children, adminOnly = false }: { children: React.ReactNode,
     return <Redirect to="/sign-in" />;
   }
 
-  if (adminOnly && profile && !profile.isAdmin) {
-    return <Redirect to="/dashboard" />;
-  }
-
-  return <RegistrationGate>{children}</RegistrationGate>;
+  return <RegistrationGate adminOnly={adminOnly}>{children}</RegistrationGate>;
 }
 
 function HomeRedirect() {
