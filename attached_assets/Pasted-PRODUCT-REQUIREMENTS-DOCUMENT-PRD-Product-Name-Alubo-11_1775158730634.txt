@@ -1,0 +1,606 @@
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+Product Name
+
+Alubo 11 Community Portal
+Document Version
+
+v1.0
+Prepared For
+
+Alubo 11 Community
+Prepared By
+
+AI Assistant
+Date
+
+[Insert Date]
+1. Product Overview
+1.1 Product Summary
+
+Alubo 11 Community Portal is a web-based platform that allows community members to register, log in, and pay their security levy online using Paystack. The system will automatically track payments, notify members when payment is due on the 20th of every month, and provide administrators with a dashboard to manage members, payments, debtors, and monthly receipts.
+
+The platform will serve two main user groups:
+
+    Members
+    Administrators
+
+2. Problem Statement
+
+The Alubo 11 Community currently needs a more efficient way to:
+
+    Collect security levy payments
+    Track who has paid and who is owing
+    Send payment reminders on time
+    Generate and print monthly receipts
+    Manage member records securely
+
+Manual tracking can lead to errors, delayed reminders, and difficulty in monitoring defaulters. A centralized digital portal will solve these issues.
+3. Goals and Objectives
+3.1 Goals
+
+    Enable members to pay security levy online easily
+    Automate reminder notifications via email and SMS
+    Provide admins with full visibility into payments and debtors
+    Generate printable monthly receipts and debtor reports
+    Maintain secure login and registration for members and admins
+
+3.2 Objectives
+
+    Integrate Paystack for online levy payments
+    Trigger reminders on or before the 20th of every month
+    Build an admin dashboard for tracking payment status
+    Allow members to view their own payment history
+    Support report generation and printing
+
+4. Scope
+4.1 In Scope
+
+    Member registration and login
+    Admin login
+    Online payment through Paystack
+    Automatic payment verification
+    Monthly due date tracking
+    Email reminder notifications
+    SMS reminder notifications
+    Admin dashboard for payment management
+    Monthly receipt generation and printing
+    Monthly debtor list generation and printing
+    Member profile management
+    Payment history for members
+
+4.2 Out of Scope
+
+    Mobile app
+    Offline cash payment handling
+    Multi-community support
+    Advanced accounting features
+    Legal invoicing/tax integrations
+
+5. Users and Roles
+5.1 Members
+
+Members are residents or individuals in the Alubo 11 Community who need to:
+
+    Register on the portal
+    Log in securely
+    Pay their monthly security levy
+    Receive reminders by email and SMS
+    View payment status and payment history
+    Download or print receipts
+
+5.2 Administrators
+
+Admins are authorized personnel who manage the portal and need to:
+
+    Log in securely
+    View all registered members
+    View who has paid and who is owing
+    Search and filter payment records
+    Print monthly receipts
+    Print debtor reports monthly
+    Manage member records
+
+6. Features and Functional Requirements
+6.1 Authentication System
+6.1.1 Member Registration
+
+Members should be able to register with:
+
+    Full name
+    Email address
+    Phone number
+    House number / address
+    Password
+    Confirm password
+
+6.1.2 Member Login
+
+Members should be able to log in using:
+
+    Email or phone number
+    Password
+
+6.1.3 Admin Login
+
+Admins should be able to log in using:
+
+    Admin email/username
+    Password
+
+6.1.4 Password Recovery
+
+    Users should be able to request password reset
+    Reset link or OTP can be sent through email
+    Admin can also reset member passwords if necessary
+
+6.2 Member Dashboard
+
+After login, members should see a dashboard containing:
+
+    Current payment status
+    Next due date
+    Outstanding amount (if any)
+    Payment button
+    Payment history
+    Download/print receipt option
+    Profile information
+
+Functional Requirements
+
+    Display whether the current month’s levy is paid or unpaid
+    Show amount due
+    Show date of last payment
+    Allow member to click “Pay Now” to initiate payment through Paystack
+    Show all previous payments with status
+
+6.3 Levy Payment System
+6.3.1 Paystack Integration
+
+The system will integrate with Paystack to allow members to pay securely online.
+Functional Requirements
+
+    Member clicks “Pay Now”
+    System creates payment transaction
+    Redirect member to Paystack payment page
+    Paystack processes payment
+    System verifies payment automatically after successful transaction
+    Payment record is stored in database
+    Receipt is generated for successful payments
+
+Payment Data to Store
+
+    Member ID
+    Payment reference
+    Amount paid
+    Payment month
+    Payment date
+    Payment status
+    Paystack transaction ID
+    Channel used
+
+6.4 Payment Due Date and Reminder System
+Requirement
+
+Every month, payment is due on the 20th.
+Reminder Logic
+
+The system should automatically send reminders to members through:
+
+    Email
+    SMS
+
+Suggested Reminder Schedule
+
+    First reminder: 7 days before due date (13th)
+    Second reminder: 3 days before due date (17th)
+    Final reminder: On due date (20th)
+    Overdue reminder: After due date for unpaid members (e.g. 21st or 22nd)
+
+Reminder Content
+
+Messages should include:
+
+    Member name
+    Amount due
+    Due date
+    Payment link
+    Community name
+
+Functional Requirements
+
+    System checks unpaid members automatically
+    Sends reminder only to members who have not yet paid for that month
+    Logs reminder status (sent/failed)
+    Admin can view notification history
+
+Email Example
+
+Subject: Security Levy Payment Reminder
+
+Body:
+Dear [Member Name],
+This is a reminder that your Alubo 11 Community security levy is due on the 20th of this month.
+Please make your payment using the portal: [Payment Link]
+Thank you.
+SMS Example
+
+Message:
+Dear [Member Name], your Alubo 11 Community security levy is due on the 20th. Please pay via the portal: [Short Link]
+6.5 Admin Dashboard
+
+The admin dashboard should provide a complete overview of members and payment records.
+Dashboard Overview Widgets
+
+    Total registered members
+    Total paid this month
+    Total unpaid this month
+    Total amount collected this month
+    Total outstanding amount
+    Recent payments
+
+Admin Functional Requirements
+
+Admins should be able to:
+
+    View all members
+    Search members by name, phone, email, or house number
+    View payment status for each member
+    Filter by month
+    Filter paid vs unpaid members
+    See member payment history
+    Download or print reports
+
+6.6 Receipt Management
+Requirements
+
+    Receipt should be generated automatically after successful payment
+    Members can download/print receipt
+    Admin can print receipts monthly
+
+Receipt Details
+
+    Community name: Alubo 11 Community
+    Receipt number
+    Member name
+    House number / address
+    Amount paid
+    Month paid for
+    Payment date
+    Payment reference
+    Payment status
+
+6.7 Debtor Report
+Requirements
+
+Admin should be able to see and print a list of members who have not paid for a selected month.
+Functional Requirements
+
+    Select month/year
+    Display all members owing for that period
+    Show name, phone number, email, address, amount owed
+    Print debtor list
+    Export debtor list as PDF or CSV
+
+6.8 Member Management
+Requirements
+
+Admin should be able to:
+
+    View all registered members
+    Add new members manually
+    Edit member details
+    Deactivate or suspend member accounts
+    Reset member password
+    See member payment history
+
+6.9 Notification Management
+Requirements
+
+Admin should be able to:
+
+    View sent email reminders
+    View sent SMS reminders
+    See failed notification attempts
+    Resend reminders manually if needed
+
+7. Non-Functional Requirements
+7.1 Security
+
+    Passwords must be hashed securely
+    HTTPS must be enabled
+    Admin routes must be protected
+    Payment verification must be server-side
+    Role-based access control for admin and member accounts
+    Session/token security must be enforced
+
+7.2 Performance
+
+    Dashboard pages should load within 3 seconds under normal usage
+    Payment verification should happen in near real-time
+    Reminder jobs should process efficiently
+
+7.3 Reliability
+
+    System should maintain payment record integrity
+    Reminder jobs should retry failed notifications
+    Backups should be done regularly
+
+7.4 Usability
+
+    Clean, easy-to-use interface
+    Mobile-responsive design
+    Simple payment flow
+    Clear statuses for paid/unpaid
+
+7.5 Scalability
+
+    System should support growth in number of members
+    Architecture should allow future addition of new payment types or communities
+
+8. User Stories
+8.1 Member User Stories
+
+    As a member, I want to register so that I can access the portal.
+    As a member, I want to log in securely so that I can manage my payments.
+    As a member, I want to pay my levy online so that I do not need manual payment.
+    As a member, I want to receive reminders before the due date so that I do not miss payment.
+    As a member, I want to view my payment history so that I can track my payments.
+    As a member, I want to print my receipt so that I have proof of payment.
+
+8.2 Admin User Stories
+
+    As an admin, I want to log in securely so that I can manage the portal.
+    As an admin, I want to see who has paid and who is owing so that I can monitor compliance.
+    As an admin, I want to print monthly receipts so that I can keep records.
+    As an admin, I want to print a monthly debtor list so that I can follow up with defaulters.
+    As an admin, I want to manage members so that records stay updated.
+    As an admin, I want to monitor sent reminders so that I know notifications were delivered.
+
+9. Acceptance Criteria
+9.1 Registration and Login
+
+    Users can successfully register with valid details
+    Members can log in and access member dashboard
+    Admin can log in and access admin dashboard
+    Invalid login credentials show proper error message
+
+9.2 Payment
+
+    Member can initiate payment via Paystack
+    Successful payment is verified and recorded
+    Failed payment does not mark levy as paid
+    Receipt is generated after successful payment
+
+9.3 Reminders
+
+    Unpaid members receive reminder email and SMS based on schedule
+    Paid members do not receive duplicate due reminders for paid month
+    Reminder logs are stored for admin viewing
+
+9.4 Admin Dashboard
+
+    Admin can see total paid and unpaid members for selected month
+    Admin can search and filter records
+    Admin can print receipts and debtor reports
+
+10. Suggested Pages / Modules
+Public Pages
+
+    Home page
+    About community page
+    Contact page
+    Member registration page
+    Member login page
+    Admin login page
+    Forgot password page
+
+Member Pages
+
+    Member dashboard
+    Payment page
+    Payment history page
+    Receipt page
+    Profile/settings page
+
+Admin Pages
+
+    Admin dashboard
+    Members management page
+    Payments page
+    Debtors page
+    Receipts page
+    Notifications page
+    Reports page
+    Settings page
+
+11. Data Model (High-Level)
+Member
+
+    id
+    full_name
+    email
+    phone
+    address
+    house_number
+    password_hash
+    status
+    created_at
+    updated_at
+
+Admin
+
+    id
+    name
+    email
+    password_hash
+    role
+    created_at
+    updated_at
+
+Payment
+
+    id
+    member_id
+    amount
+    payment_month
+    payment_year
+    due_date
+    status
+    payment_reference
+    transaction_id
+    payment_channel
+    paid_at
+    created_at
+
+Receipt
+
+    id
+    payment_id
+    receipt_number
+    generated_at
+
+Notification
+
+    id
+    member_id
+    type (email/sms)
+    subject
+    message
+    status
+    sent_at
+    related_month
+    related_year
+
+12. Integrations
+12.1 Paystack
+
+Purpose:
+
+    Online payment processing
+    Payment verification
+    Webhook handling
+
+12.2 Email Service
+
+Possible providers:
+
+    SendGrid
+    Mailgun
+    Amazon SES
+    SMTP
+
+Purpose:
+
+    Due date reminders
+    Password reset
+    Receipt notifications
+
+12.3 SMS Service
+
+Possible providers:
+
+    Termii
+    Twilio
+    Africa's Talking
+    BulkSMS Nigeria provider
+
+Purpose:
+
+    Payment reminders
+    OTP/alerts if needed
+
+13. Business Rules
+
+    Security levy is due on the 20th of every month
+    A member is marked as paid only after successful Paystack verification
+    A member is marked as owing if payment is not received by the due date
+    Reminders are sent only to members who are unpaid for the active billing month
+    Receipts can only be generated for successful payments
+    Admin has full access to member and payment records
+    Members can only view their own records
+
+14. Reporting Requirements
+
+The system should support:
+
+    Monthly paid members report
+    Monthly unpaid members report
+    Monthly total collections report
+    Monthly receipt print/export
+    Debtors print/export
+    Payment history per member
+
+Export formats:
+
+    PDF
+    CSV
+
+15. Success Metrics
+
+    Percentage of members paying online
+    Reduction in late payments
+    Reminder delivery success rate
+    Monthly collections amount
+    Number of successful transactions
+    Admin time saved on tracking payments
+
+16. Risks and Considerations
+
+    SMS delivery may depend on third-party provider reliability
+    Failed Paystack callbacks/webhooks must be handled carefully
+    Members without valid phone or email may miss reminders
+    Duplicate payment records must be prevented
+    Admin access must be highly secured
+
+17. Future Enhancements
+
+    Mobile app
+    WhatsApp reminders
+    Multiple levy categories
+    Partial payment support
+    Resident directory
+    Announcements and community news
+    Event management
+    Complaint/issue reporting
+    Role-based admin permissions
+    Automated penalties for overdue payments
+
+18. Recommended Tech Stack
+Frontend
+
+    React.js / Next.js
+
+Backend
+
+    Node.js / Laravel / Django
+
+Database
+
+    PostgreSQL / MySQL
+
+Payment
+
+    Paystack
+
+Notifications
+
+    Email API + SMS gateway
+
+Hosting
+
+    VPS / AWS / DigitalOcean / Vercel + backend server
+
+19. MVP Definition
+
+For the first version, the minimum viable product should include:
+
+    Member registration and login
+    Admin login
+    Member dashboard
+    Paystack payment integration
+    Payment verification
+    Monthly due tracking
+    Email and SMS reminders
+    Admin dashboard showing paid/unpaid members
+    Receipt generation and printing
+    Debtor report printing
