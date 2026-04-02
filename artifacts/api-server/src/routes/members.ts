@@ -1,7 +1,7 @@
 import { Router, type IRouter, type Request, type Response } from "express";
 import { eq } from "drizzle-orm";
 import { db, membersTable } from "@workspace/db";
-import { getAuth } from "@clerk/express";
+import { getAuth, clerkClient } from "@clerk/express";
 import { requireAuth } from "../middlewares/auth";
 import {
   RegisterMemberBody,
@@ -74,8 +74,16 @@ router.post("/members/register", requireAuth, async (req: Request, res: Response
     return;
   }
 
-  const email = auth?.sessionClaims?.email as string | undefined ||
-    (auth as any)?.emailAddresses?.[0]?.emailAddress || "";
+  let email = (auth?.sessionClaims?.email as string | undefined) || "";
+
+  if (!email) {
+    try {
+      const clerkUser = await clerkClient.users.getUser(clerkUserId);
+      email = clerkUser.emailAddresses[0]?.emailAddress || "";
+    } catch {
+      // ignore — handled below
+    }
+  }
 
   if (!email) {
     res.status(400).json({ error: "Email not found in Clerk session" });
