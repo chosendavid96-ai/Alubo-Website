@@ -12,6 +12,8 @@ import PaymentCallback from "./pages/payment-callback";
 import History from "./pages/history";
 import Receipt from "./pages/receipt";
 import Profile from "./pages/profile";
+import About from "./pages/about";
+import Contact from "./pages/contact";
 import AdminDashboard from "./pages/admin/index";
 import AdminMembers from "./pages/admin/members";
 import AdminMemberDetail from "./pages/admin/member-detail";
@@ -39,148 +41,30 @@ if (!clerkPubKey) {
   throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY in .env file");
 }
 
-function SignInPage() {
-  return (
-    <div className="flex min-h-screen items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
-    </div>
-  );
-}
-
-function SignUpPage() {
-  return (
-    <div className="flex min-h-screen items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
-    </div>
-  );
-}
+function SignInPage() { return <div className="flex min-h-screen items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></div>; }
+function SignUpPage() { return <div className="flex min-h-screen items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-muted/30"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></div>; }
 
 function ClerkQueryClientCacheInvalidator() {
   const { addListener } = useClerk();
   const queryClient = useQueryClient();
   const prevUserIdRef = useRef<string | null | undefined>(undefined);
-
-  useEffect(() => {
-    const unsubscribe = addListener(({ user }) => {
-      const userId = user?.id ?? null;
-      if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== userId) {
-        queryClient.clear();
-      }
-      prevUserIdRef.current = userId;
-    });
-    return unsubscribe;
-  }, [addListener, queryClient]);
-
+  useEffect(() => { const unsubscribe = addListener(({ user }) => { const userId = user?.id ?? null; if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== userId) { queryClient.clear(); } prevUserIdRef.current = userId; }); return unsubscribe; }, [addListener, queryClient]);
   return null;
 }
 
 function AuthGuard({ children, adminOnly = false }: { children: React.ReactNode, adminOnly?: boolean }) {
   const { isLoaded, isSignedIn } = useUser();
-
-  if (!isLoaded) {
-    return <div className="flex h-screen w-full items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
-  }
-
-  if (!isSignedIn) {
-    return <Redirect to="/sign-in" />;
-  }
-
+  if (!isLoaded) return <div className="flex h-screen w-full items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>;
+  if (!isSignedIn) return <Redirect to="/sign-in" />;
   return <RegistrationGate adminOnly={adminOnly}>{children}</RegistrationGate>;
 }
 
-function HomeRedirect() {
-  return (
-    <>
-      <Show when="signed-in">
-        <Redirect to="/dashboard" />
-      </Show>
-      <Show when="signed-out">
-        <Home />
-      </Show>
-    </>
-  );
-}
+function HomeRedirect() { return (<><Show when="signed-in"><Redirect to="/dashboard" /></Show><Show when="signed-out"><Home /></Show></>); }
 
 function ClerkProviderWithRoutes() {
   const [, setLocation] = useLocation();
-
-  return (
-    <ClerkProvider
-      publishableKey={clerkPubKey}
-      proxyUrl={clerkProxyUrl}
-      routerPush={(to) => setLocation(stripBase(to))}
-      routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
-    >
-      <QueryClientProvider client={queryClient}>
-        <ClerkQueryClientCacheInvalidator />
-        <Switch>
-          <Route path="/" component={HomeRedirect} />
-          <Route path="/sign-in/*?" component={SignInPage} />
-          <Route path="/sign-up/*?" component={SignUpPage} />
-
-          <Route path="/dashboard">
-            <AuthGuard><Dashboard /></AuthGuard>
-          </Route>
-          <Route path="/pay">
-            <AuthGuard><PayPage /></AuthGuard>
-          </Route>
-          <Route path="/payment/callback">
-            <AuthGuard><PaymentCallback /></AuthGuard>
-          </Route>
-          <Route path="/history">
-            <AuthGuard><History /></AuthGuard>
-          </Route>
-          <Route path="/receipt/:paymentId">
-            <AuthGuard><Receipt /></AuthGuard>
-          </Route>
-          <Route path="/profile">
-            <AuthGuard><Profile /></AuthGuard>
-          </Route>
-          <Route path="/community">
-            <AuthGuard><Community /></AuthGuard>
-          </Route>
-
-          <Route path="/admin">
-            <AuthGuard adminOnly><AdminDashboard /></AuthGuard>
-          </Route>
-          <Route path="/admin/members">
-            <AuthGuard adminOnly><AdminMembers /></AuthGuard>
-          </Route>
-          <Route path="/admin/members/:id">
-            <AuthGuard adminOnly><AdminMemberDetail /></AuthGuard>
-          </Route>
-          <Route path="/admin/payments">
-            <AuthGuard adminOnly><AdminPayments /></AuthGuard>
-          </Route>
-          <Route path="/admin/debtors">
-            <AuthGuard adminOnly><AdminDebtors /></AuthGuard>
-          </Route>
-          <Route path="/admin/receipts">
-            <AuthGuard adminOnly><AdminReceipts /></AuthGuard>
-          </Route>
-          <Route path="/admin/notifications">
-            <AuthGuard adminOnly><AdminNotifications /></AuthGuard>
-          </Route>
-          <Route path="/admin/settings">
-            <AuthGuard adminOnly><AdminSettings /></AuthGuard>
-          </Route>
-
-          <Route component={NotFound} />
-        </Switch>
-      </QueryClientProvider>
-    </ClerkProvider>
-  );
+  return (<ClerkProvider publishableKey={clerkPubKey} proxyUrl={clerkProxyUrl} routerPush={(to) => setLocation(stripBase(to))} routerReplace={(to) => setLocation(stripBase(to), { replace: true })}><QueryClientProvider client={queryClient}><ClerkQueryClientCacheInvalidator /><Switch><Route path="/" component={HomeRedirect} /><Route path="/sign-in/*?" component={SignInPage} /><Route path="/sign-up/*?" component={SignUpPage} /><Route path="/about" component={About} /><Route path="/contact" component={Contact} /><Route path="/dashboard"><AuthGuard><Dashboard /></AuthGuard></Route><Route path="/pay"><AuthGuard><PayPage /></AuthGuard></Route><Route path="/payment/callback"><AuthGuard><PaymentCallback /></AuthGuard></Route><Route path="/history"><AuthGuard><History /></AuthGuard></Route><Route path="/receipt/:paymentId"><AuthGuard><Receipt /></AuthGuard></Route><Route path="/profile"><AuthGuard><Profile /></AuthGuard></Route><Route path="/community"><AuthGuard><Community /></AuthGuard></Route><Route path="/admin"><AuthGuard adminOnly><AdminDashboard /></AuthGuard></Route><Route path="/admin/members"><AuthGuard adminOnly><AdminMembers /></AuthGuard></Route><Route path="/admin/members/:id"><AuthGuard adminOnly><AdminMemberDetail /></AuthGuard></Route><Route path="/admin/payments"><AuthGuard adminOnly><AdminPayments /></AuthGuard></Route><Route path="/admin/debtors"><AuthGuard adminOnly><AdminDebtors /></AuthGuard></Route><Route path="/admin/receipts"><AuthGuard adminOnly><AdminReceipts /></AuthGuard></Route><Route path="/admin/notifications"><AuthGuard adminOnly><AdminNotifications /></AuthGuard></Route><Route path="/admin/settings"><AuthGuard adminOnly><AdminSettings /></AuthGuard></Route><Route component={NotFound} /></Switch></QueryClientProvider></ClerkProvider>);
 }
 
-function App() {
-  return (
-    <TooltipProvider>
-      <WouterRouter base={basePath}>
-        <ClerkProviderWithRoutes />
-      </WouterRouter>
-      <Toaster />
-    </TooltipProvider>
-  );
-}
-
+function App() { return (<TooltipProvider><WouterRouter base={basePath}><ClerkProviderWithRoutes /></WouterRouter><Toaster /></TooltipProvider>); }
 export default App;

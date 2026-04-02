@@ -25,7 +25,7 @@ async function generateReceiptNumber(): Promise<string> {
 }
 
 router.get("/payments/current-status", requireAuth, async (req: Request, res: Response): Promise<void> => {
-  const clerkUserId = (req as any).clerkUserId;
+  const clerkUserId = (req as { clerkUserId?: string }).clerkUserId;
 
   const [member] = await db
     .select()
@@ -66,7 +66,7 @@ router.get("/payments/current-status", requireAuth, async (req: Request, res: Re
 });
 
 router.get("/payments/my-history", requireAuth, async (req: Request, res: Response): Promise<void> => {
-  const clerkUserId = (req as any).clerkUserId;
+  const clerkUserId = (req as { clerkUserId?: string }).clerkUserId;
   const queryParsed = GetMyPaymentHistoryQueryParams.safeParse(req.query);
   const page = queryParsed.success ? (queryParsed.data.page ?? 1) : 1;
   const limit = queryParsed.success ? (queryParsed.data.limit ?? 12) : 12;
@@ -104,7 +104,7 @@ router.get("/payments/my-history", requireAuth, async (req: Request, res: Respon
 });
 
 router.post("/payments/initiate", requireAuth, async (req: Request, res: Response): Promise<void> => {
-  const clerkUserId = (req as any).clerkUserId;
+  const clerkUserId = (req as { clerkUserId?: string }).clerkUserId;
 
   const [member] = await db
     .select()
