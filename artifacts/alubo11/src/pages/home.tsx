@@ -14,12 +14,17 @@ export default function Home() {
               <span className="font-bold text-xl tracking-tight text-foreground">Alubo 11</span>
             </Link>
           </div>
-          <div className="flex flex-1 justify-end items-center gap-4">
-            <Link href="/sign-in" className="text-sm font-semibold leading-6 text-foreground hover:text-primary transition-colors">
-              Log in
-            </Link>
-            <Link href="/sign-up">
-              <Button>Sign up</Button>
+          <div className="flex flex-col items-end gap-2">
+            <div className="flex items-center gap-4">
+              <Link href="/sign-in" className="text-sm font-semibold leading-6 text-foreground hover:text-primary transition-colors">
+                Member login
+              </Link>
+              <Link href="/sign-up">
+                <Button>Sign up</Button>
+              </Link>
+            </div>
+            <Link href="/admin/login" className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors">
+              Admin login
             </Link>
           </div>
         </nav>
