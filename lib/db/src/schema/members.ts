@@ -10,6 +10,7 @@ export const membersTable = pgTable("members", {
   phone: text("phone").notNull(),
   address: text("address").notNull(),
   houseNumber: text("house_number").notNull(),
+  zone: text("zone", { enum: ["A", "B", "C", "D"] }),
   status: text("status", { enum: ["active", "inactive"] }).notNull().default("active"),
   isAdmin: boolean("is_admin").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

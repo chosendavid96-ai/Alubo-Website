@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useClerk, useUser } from "@clerk/react";
-import { Menu, X, Home, CreditCard, History, User, LogOut, ShieldAlert, Users, FileText, Settings, Bell } from "lucide-react";
+import { Menu, X, Home, CreditCard, History, User, LogOut, ShieldAlert, Users, FileText, Settings, Bell, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGetMyProfile } from "@workspace/api-client-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -21,6 +21,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     { name: "Dashboard", href: "/dashboard", icon: Home },
     { name: "Pay Levy", href: "/pay", icon: CreditCard },
     { name: "Payment History", href: "/history", icon: History },
+    { name: "Community", href: "/community", icon: Globe },
     { name: "Profile", href: "/profile", icon: User },
   ];
 

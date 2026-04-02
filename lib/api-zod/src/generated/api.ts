@@ -25,6 +25,7 @@ export const GetMyProfileResponse = zod.object({
   phone: zod.string(),
   address: zod.string(),
   houseNumber: zod.string(),
+  zone: zod.enum(["A", "B", "C", "D"]).nullish(),
   status: zod.enum(["active", "inactive"]),
   isAdmin: zod.boolean(),
   createdAt: zod.coerce.date(),
@@ -39,6 +40,7 @@ export const UpdateMyProfileBody = zod.object({
   phone: zod.string().optional(),
   address: zod.string().optional(),
   houseNumber: zod.string().optional(),
+  zone: zod.enum(["A", "B", "C", "D"]).optional(),
 });
 
 export const UpdateMyProfileResponse = zod.object({
@@ -49,6 +51,7 @@ export const UpdateMyProfileResponse = zod.object({
   phone: zod.string(),
   address: zod.string(),
   houseNumber: zod.string(),
+  zone: zod.enum(["A", "B", "C", "D"]).nullish(),
   status: zod.enum(["active", "inactive"]),
   isAdmin: zod.boolean(),
   createdAt: zod.coerce.date(),
@@ -63,6 +66,7 @@ export const RegisterMemberBody = zod.object({
   phone: zod.string(),
   address: zod.string(),
   houseNumber: zod.string(),
+  zone: zod.enum(["A", "B", "C", "D"]),
 });
 
 /**

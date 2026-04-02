@@ -20,6 +20,7 @@ import AdminDebtors from "./pages/admin/debtors";
 import AdminReceipts from "./pages/admin/receipts";
 import AdminNotifications from "./pages/admin/notifications";
 import AdminSettings from "./pages/admin/settings";
+import Community from "./pages/community";
 import RegistrationGate from "./components/registration-gate";
 
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -134,6 +135,9 @@ function ClerkProviderWithRoutes() {
           </Route>
           <Route path="/profile">
             <AuthGuard><Profile /></AuthGuard>
+          </Route>
+          <Route path="/community">
+            <AuthGuard><Community /></AuthGuard>
           </Route>
 
           <Route path="/admin">

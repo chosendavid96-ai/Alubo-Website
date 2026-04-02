@@ -678,6 +678,52 @@ paths:
         "403":
           description: Forbidden
 
+  /community/payments:
+    get:
+      operationId: getCommunityPayments
+      tags: [members]
+      summary: Get list of members who paid for a given month
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: month
+          schema:
+            type: integer
+          required: true
+          description: Month number (1-12)
+        - in: query
+          name: year
+          schema:
+            type: integer
+          required: true
+          description: Year (e.g. 2025)
+      responses:
+        "200":
+          description: List of paid members for the month
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  month:
+                    type: integer
+                  year:
+                    type: integer
+                  totalPaid:
+                    type: integer
+                  payments:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CommunityPaymentEntry"
+                required:
+                  - month
+                  - year
+                  - totalPaid
+                  - payments
+        "401":
+          description: Unauthorized
+
 components:
   securitySchemes:
     bearerAuth:
@@ -710,6 +756,10 @@ components:
           type: string
         houseNumber:
           type: string
+        zone:
+          type: string
+          enum: [A, B, C, D]
+          nullable: true
         status:
           type: string
           enum: [active, inactive]
@@ -758,11 +808,15 @@ components:
           type: string
         houseNumber:
           type: string
+        zone:
+          type: string
+          enum: [A, B, C, D]
       required:
         - fullName
         - phone
         - address
         - houseNumber
+        - zone
 
     UpdateMemberBody:
       type: object
@@ -775,6 +829,9 @@ components:
           type: string
         houseNumber:
           type: string
+        zone:
+          type: string
+          enum: [A, B, C, D]
 
     AdminCreateMemberBody:
       type: object
@@ -789,6 +846,9 @@ components:
           type: string
         houseNumber:
           type: string
+        zone:
+          type: string
+          enum: [A, B, C, D]
       required:
         - fullName
         - email
@@ -809,6 +869,9 @@ components:
           type: string
         houseNumber:
           type: string
+        zone:
+          type: string
+          enum: [A, B, C, D]
         isAdmin:
           type: boolean
 
@@ -1221,3 +1284,27 @@ components:
         - compliancePercentage
         - paid
         - total
+
+    CommunityPaymentEntry:
+      type: object
+      properties:
+        memberId:
+          type: integer
+        fullName:
+          type: string
+        houseNumber:
+          type: string
+        zone:
+          type: string
+          nullable: true
+        paidAt:
+          type: string
+          format: date-time
+        amount:
+          type: number
+      required:
+        - memberId
+        - fullName
+        - houseNumber
+        - paidAt
+        - amount

@@ -16,6 +16,8 @@ export const MemberStatus = {
   inactive: "inactive",
 } as const;
 
+export type MemberZone = "A" | "B" | "C" | "D";
+
 export interface Member {
   id: number;
   clerkUserId: string;
@@ -24,6 +26,7 @@ export interface Member {
   phone: string;
   address: string;
   houseNumber: string;
+  zone?: MemberZone | null;
   status: MemberStatus;
   isAdmin: boolean;
   createdAt: string;
@@ -74,6 +77,7 @@ export interface RegisterMemberBody {
   phone: string;
   address: string;
   houseNumber: string;
+  zone: MemberZone;
 }
 
 export interface UpdateMemberBody {
@@ -81,6 +85,7 @@ export interface UpdateMemberBody {
   phone?: string;
   address?: string;
   houseNumber?: string;
+  zone?: MemberZone;
 }
 
 export interface AdminCreateMemberBody {
@@ -89,6 +94,7 @@ export interface AdminCreateMemberBody {
   phone: string;
   address: string;
   houseNumber: string;
+  zone?: MemberZone;
 }
 
 export interface AdminUpdateMemberBody {
@@ -97,8 +103,30 @@ export interface AdminUpdateMemberBody {
   phone?: string;
   address?: string;
   houseNumber?: string;
+  zone?: MemberZone;
   isAdmin?: boolean;
 }
+
+export interface CommunityPaymentEntry {
+  memberId: number;
+  fullName: string;
+  houseNumber: string;
+  zone?: string | null;
+  paidAt: string;
+  amount: number;
+}
+
+export interface CommunityPaymentsResponse {
+  month: number;
+  year: number;
+  totalPaid: number;
+  payments: CommunityPaymentEntry[];
+}
+
+export type GetCommunityPaymentsParams = {
+  month: number;
+  year: number;
+};
 
 export interface PaginatedMembers {
   data: Member[];

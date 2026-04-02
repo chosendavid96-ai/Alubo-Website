@@ -7,6 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -16,6 +17,7 @@ const formSchema = z.object({
   phone: z.string().min(10, "Valid phone number is required"),
   address: z.string().min(5, "Address is required"),
   houseNumber: z.string().min(1, "House number is required"),
+  zone: z.enum(["A", "B", "C", "D"], { errorMap: () => ({ message: "Please select your zone" }) }),
 });
 
 interface RegistrationGateProps {
@@ -44,6 +46,7 @@ export default function RegistrationGate({ children, adminOnly = false }: Regist
       phone: "",
       address: "",
       houseNumber: "",
+      zone: undefined,
     },
   });
 
@@ -129,18 +132,41 @@ export default function RegistrationGate({ children, adminOnly = false }: Regist
                   />
                   <FormField
                     control={form.control}
-                    name="address"
+                    name="zone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Street/Address</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Alubo 11 Street" {...field} />
-                        </FormControl>
+                        <FormLabel>Zone</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Select zone" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="A">Zone A</SelectItem>
+                            <SelectItem value="B">Zone B</SelectItem>
+                            <SelectItem value="C">Zone C</SelectItem>
+                            <SelectItem value="D">Zone D</SelectItem>
+                          </SelectContent>
+                        </Select>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 </div>
+                <FormField
+                  control={form.control}
+                  name="address"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Street/Address</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Alubo 11 Street" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Button 
                   type="submit" 
                   className="w-full mt-6" 

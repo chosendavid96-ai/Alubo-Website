@@ -6,6 +6,7 @@ import receiptsRouter from "./receipts";
 import notificationsRouter from "./notifications";
 import statsRouter from "./stats";
 import adminRouter from "./admin";
+import communityRouter from "./community";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(receiptsRouter);
 router.use(notificationsRouter);
 router.use(statsRouter);
 router.use(adminRouter);
+router.use(communityRouter);
 
 export default router;

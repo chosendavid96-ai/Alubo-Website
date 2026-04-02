@@ -31,7 +31,9 @@ import type {
   AdminSendReminderBody,
   AdminStats,
   AdminUpdateMemberBody,
+  CommunityPaymentsResponse,
   Debtor,
+  GetCommunityPaymentsParams,
   GetMyPaymentHistoryParams,
   HealthStatus,
   InitiatePaymentBody,
@@ -2236,5 +2238,64 @@ export function useAdminGetComplianceStats<
     queryKey: QueryKey;
   };
 
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+// ─── Community Payments ────────────────────────────────────────────────────
+
+export const getCommunityPaymentsUrl = (params: GetCommunityPaymentsParams) => {
+  const searchParams = new URLSearchParams();
+  searchParams.set("month", String(params.month));
+  searchParams.set("year", String(params.year));
+  return `/api/community/payments?${searchParams.toString()}`;
+};
+
+export const getCommunityPayments = async (
+  params: GetCommunityPaymentsParams,
+  options?: RequestInit,
+): Promise<CommunityPaymentsResponse> => {
+  return customFetch<CommunityPaymentsResponse>(getCommunityPaymentsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetCommunityPaymentsQueryKey = (params: GetCommunityPaymentsParams) => {
+  return [`/api/community/payments`, params] as const;
+};
+
+export const getGetCommunityPaymentsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getCommunityPayments>>,
+  TError = ErrorType<void>,
+>(
+  params: GetCommunityPaymentsParams,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof getCommunityPayments>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? getGetCommunityPaymentsQueryKey(params);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getCommunityPayments>>> = () =>
+    getCommunityPayments(params, requestOptions);
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getCommunityPayments>>,
+    TError,
+    TData
+  >;
+};
+
+export function useGetCommunityPayments<
+  TData = Awaited<ReturnType<typeof getCommunityPayments>>,
+  TError = ErrorType<void>,
+>(
+  params: GetCommunityPaymentsParams,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof getCommunityPayments>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetCommunityPaymentsQueryOptions(params, options);
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & { queryKey: QueryKey };
   return { ...query, queryKey: queryOptions.queryKey };
 }
